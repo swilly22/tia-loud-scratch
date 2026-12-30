@@ -8,3 +8,7 @@ def sub(a, b):
 
 def f1():
     return 1
+
+
+def f2():
+    return 2

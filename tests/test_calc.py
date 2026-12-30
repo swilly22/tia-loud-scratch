@@ -12,3 +12,8 @@ def test_sub():
 def test_f1():
     from calc import f1
     assert f1() == 1
+
+
+def test_f2():
+    from calc import f2
+    assert f2() == 2
