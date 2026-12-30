@@ -1,0 +1,37 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  actions: write
+  pull-requests: write
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pytest pytest-cov
+
+      - id: auryn
+        uses: FalkorDB/auryn-test-impact@fix/loud-recording-failure
+        continue-on-error: true
+
+      - name: Run the tests
+        env:
+          ALL: ${{ steps.auryn.outcome != 'success' || steps.auryn.outputs.run-all != 'false' || steps.auryn.outputs.pytest-plugin-dir == '' }}
+          SELECT: ${{ steps.auryn.outputs.pytest-plugin-dir }}
+        run: |
+          if [ "$ALL" = true ]; then pytest
+          elif [ -s "$SELECT/auryn_tests.txt" ]; then PYTHONPATH="$SELECT${PYTHONPATH:+:$PYTHONPATH}" pytest -p auryn_select
+          else echo "No tests affected."; fi
