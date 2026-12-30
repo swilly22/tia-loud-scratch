@@ -17,3 +17,8 @@ def test_f1():
 def test_f2():
     from calc import f2
     assert f2() == 2
+
+
+def test_f3():
+    from calc import f3
+    assert f3() == 3
