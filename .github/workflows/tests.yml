@@ -26,7 +26,7 @@ jobs:
       - run: pip install pytest pytest-cov
 
       - id: auryn
-        uses: FalkorDB/auryn-test-impact@fix/loud-recording-failure
+        uses: FalkorDB/auryn-test-impact@v1
         continue-on-error: true
 
       - name: Run the tests

@@ -1,3 +1,2 @@
 [[runner]]
 kind = "pytest"
-command = "pytest -p no_such_plugin"
